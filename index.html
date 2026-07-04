@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score x-score">
+        <span class="score-label">Player X</span>
+        <strong id="xScore">0</strong>
+      </div>
+      <div class="score draw-score">
+        <span class="score-label">Draws</span>
+        <strong id="drawScore">0</strong>
+      </div>
+      <div class="score o-score">
+        <span class="score-label">Player O</span>
+        <strong id="oScore">0</strong>
+      </div>
+    </section>
+
+    <section class="game-panel" aria-label="Tic Tac Toe game">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Classic strategy</p>
+          <h1>Tic Tac Toe</h1>
+        </div>
+        <button class="icon-button" id="resetAll" type="button" aria-label="Reset all scores" title="Reset all scores">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <div class="status-card">
+        <div class="turn-chip" id="turnChip">
+          <span class="turn-mark x">X</span>
+          <span id="statusText">Player X's turn</span>
+        </div>
+        <button class="new-round" id="newRound" type="button">New round</button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+          <button class="cell" type="button" role="gridcell" aria-label="Top left cell" data-index="0"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Top center cell" data-index="1"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Top right cell" data-index="2"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Middle left cell" data-index="3"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Middle center cell" data-index="4"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Middle right cell" data-index="5"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Bottom left cell" data-index="6"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Bottom center cell" data-index="7"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Bottom right cell" data-index="8"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="result-modal hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-panel">
+      <p class="modal-kicker" id="resultKicker">Round complete</p>
+      <h2 id="resultTitle">Player X wins</h2>
+      <button class="play-again" id="playAgain" type="button">Play again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
